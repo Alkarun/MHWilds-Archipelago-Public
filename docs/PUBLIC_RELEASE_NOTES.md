@@ -25,7 +25,9 @@ First public release candidate. Tested with Archipelago 0.6.7 and the PC version
 
 ## Installation
 
-Back up your Wilds save and existing AP journals. Install a game-compatible REFramework and a compatible external `lua-apclientpp.dll` in the game root. They are not bundled in the main client ZIP. Use the separately prepared native bridge archive when published; the rebuilt binary passed local AP and hosted-room connection/reconnect smoke. Follow `INSTALL_GUIDE.md` inside the client archive. Install the matching APWorld for generation. Existing compatible seeds do not need regeneration for client-only changes.
+[Player installation guide](https://github.com/Alkarun/MHWilds-Archipelago-Public/blob/v0.0.106-rc1/README.md)
+
+Back up your Wilds save and existing AP journals. Install a game-compatible REFramework and a compatible external `lua-apclientpp.dll` in the game root. They are not bundled in the main client ZIP. Use the separate native bridge archive supplied with this prerelease; the rebuilt binary passed local AP and hosted-room connection/reconnect smoke. Follow `INSTALL_GUIDE.md` inside the client archive. Install the matching APWorld for generation. Existing compatible seeds do not need regeneration for client-only changes.
 
 If your seed enables Bazaar, install its optional ZIP before launching Wilds, enable LooseFileLoader, and disable conflicting shop mods. The static Bazaar asset targets Wilds v1.041 / TDB81; do not assume future native data compatibility.
 
@@ -48,4 +50,4 @@ The human maintainer, Alkarun, directs the design, makes release decisions and c
 
 ## Credits
 
-Thanks to the Archipelago, REFramework and lua-apclientpp contributors; kmy0 (QuestRandomizer); LordGregory and Synthlight (Shop Tweaks); and the research projects identified in `THIRD_PARTY.md`. No original Shop Tweaks archive or external DLL is included in the main client ZIP. The compatible native bridge is a separate release asset, subject to final distribution review.
+Thanks to the Archipelago, REFramework and lua-apclientpp contributors; kmy0 (QuestRandomizer); LordGregory and Synthlight (Shop Tweaks); and the research projects identified in `THIRD_PARTY.md`. No original Shop Tweaks archive or external DLL is included in the main client ZIP. The compatible native bridge is a separate release asset; retain its original license notices and build provenance.

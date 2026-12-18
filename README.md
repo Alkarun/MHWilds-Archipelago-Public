@@ -1,29 +1,30 @@
 # Monster Hunter Wilds Archipelago
 
-A free, unofficial Archipelago integration for **Monster Hunter Wilds (Windows PC)**. Complete quests to send items to other players, receive rewards from their games, and unlock your equipment progression.
+Play Monster Hunter Wilds as part of an Archipelago multiworld. Complete quests, send items to friends and unlock your equipment progression.
 
-**RC1 — tested with Archipelago 0.6.7**
-- REFramework client: `0.0.106`
-- APWorld: `0.0.24`
-- Protocol: `14`
+**RC1 · Windows PC · Open source (MIT)**
 
-This is a release candidate, not an official Capcom or Archipelago release. Use a legitimate copy of the game, back up your save, review the [game's terms](https://store.steampowered.com/eula/2246340_eula_0), and avoid public matchmaking or competitive content with gameplay-changing mods. Game updates can break compatibility.
+Client `0.0.106` · APWorld `0.0.24` · Protocol `14` · Tested with Archipelago `0.6.7`
+
+**[Download RC1](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/tag/v0.0.106-rc1)** · [Installation](#2-install-the-mod) · [How to play](#5-how-to-play) · [Troubleshooting](#6-troubleshooting--updating)
 
 ## 1. Download
 
-Get the matching files from this repository's **Releases** section (the release candidate is currently being prepared).
+Choose the files for your setup. No developer tools or Git installation required.
 
-| Download | Required? |
+| File | Who needs it? |
 | --- | --- |
-| [Archipelago](https://archipelago.gg/) | Yes, for local generation/hosting tools |
-| [REFramework for Wilds](https://github.com/praydog/REFramework/releases) | Yes; choose the MHWILDS build |
-| `MHWildsAP-lua-apclientpp-v0.6.5-ref-lua543-msvc-x64.zip` | Yes; separate compatible DLL archive |
-| `MHWilds-Archipelago-client-0.0.106.zip` | Yes |
-| `mhwilds-0.0.24.apworld` | Yes, for the person generating the seed |
-| `MHWilds-Archipelago-bazaar-on-0.0.106.zip` | Only if the seed enables Bazaar |
-| `SHA256-0.0.106-0.0.24.txt` | Recommended, to verify downloads |
+| **[Client mod (ZIP)](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/download/v0.0.106-rc1/MHWilds-Archipelago-client-0.0.106.zip)** | All players |
+| **[Compatible Lua DLL (ZIP)](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/download/v0.0.106-rc1/MHWildsAP-lua-apclientpp-v0.6.5-ref-lua543-msvc-x64.zip)** | All players; required native bridge |
+| [APWorld](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/download/v0.0.106-rc1/mhwilds-0.0.24.apworld) | Seed generator / host |
+| [Bazaar expansion (ZIP)](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/download/v0.0.106-rc1/MHWilds-Archipelago-bazaar-on-0.0.106.zip) | Optional; only when enabled in the seed |
+| [SHA-256 checksums](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/download/v0.0.106-rc1/SHA256-0.0.106-0.0.24.txt) | Recommended; verify the three production payloads |
 
-**DLL:** Our tested bridge is a REFramework-compatible build of [black-sliver's lua-apclientpp](https://github.com/black-sliver/lua-apclientpp), based on v0.6.5 and Lua 5.4.3. The normal upstream binary has not been validated as interchangeable. The rebuilt RC1 binary passed local and hosted-room connection/reconnect tests. Use the separate compatible DLL archive from this release when published, with its original license notices and source provenance; verify its `SHA256.txt`. Do not substitute an unverified DLL. The [native build workflow](.github/workflows/build-lua-apclientpp-reframework.yml) documents our build approach. REFramework and the DLL are not bundled in the main client ZIP.
+**Prerequisites:** [REFramework for Wilds](https://github.com/praydog/REFramework/releases) (choose the MHWILDS build) and [Archipelago 0.6.7](https://archipelago.gg/) for local generation/hosting.
+
+Use the supplied REFramework-compatible lua-apclientpp build, not the generic upstream DLL. The native ZIP includes its own SHA-256, license notices and source provenance. [Third-party notices](THIRD_PARTY.md) explain the build and dependencies.
+
+This is a free, unofficial prerelease. Back up your save, use a legitimate copy of the game, review the [game's terms](https://store.steampowered.com/eula/2246340_eula_0), and avoid public matchmaking or competitive content with gameplay-changing mods. Game updates can break compatibility.
 
 ## 2. Install the mod
 

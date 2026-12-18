@@ -1,7 +1,7 @@
 # Installation — MHWilds Archipelago RC1 (candidate)
 
 **Current build:** REFramework client `0.0.106`; APWorld `0.0.24`; slot-data protocol `14`.
-This is **RC1 candidate documentation**, not a stable/public release announcement. See [RC1 notes](RELEASE_NOTES_RC1_DRAFT.md) and [validation baseline](VALIDATION_BASELINE.md). **v0.0.106 updates only the Lua client and leaves APWorld 0.0.24/protocol 14 unchanged; existing compatible seeds and local AP journals do not need a reset.**
+This guide covers the **RC1 prerelease**, not a stable release. See [RC1 notes](RELEASE_NOTES_RC1_DRAFT.md) and [validation baseline](VALIDATION_BASELINE.md). **v0.0.106 updates only the Lua client and leaves APWorld 0.0.24/protocol 14 unchanged; existing compatible seeds and local AP journals do not need a reset.**
 
 ## Prerequisites
 
@@ -10,13 +10,13 @@ This is **RC1 candidate documentation**, not a stable/public release announcemen
 - Compatible external **`lua-apclientpp.dll`**, installed in the **MonsterHunterWilds game root**. It is **not included** in the production release ZIP.
 - Archipelago **0.6.7+**, with matching custom `mhwilds.apworld` installed for generation.
 
-The separately prepared RC1 native archive is `MHWildsAP-lua-apclientpp-v0.6.5-ref-lua543-msvc-x64.zip`. The tested DLL SHA-256 is `e9757e78f618a95ef5caae5f47dc89f6ec95a7bcee6a30ab9788c2f5cf2861ba`. It passed local check/reward and hosted-room connection/reconnect smoke. Obtain the exact validated archive when the release is published, verify its `SHA256.txt`, and retain its dependency notices, build provenance and patch. The ordinary upstream DLL has not been validated as interchangeable. Back up the installed DLL before replacing it.
+The separately prepared RC1 native archive is `MHWildsAP-lua-apclientpp-v0.6.5-ref-lua543-msvc-x64.zip`. The tested DLL SHA-256 is `e9757e78f618a95ef5caae5f47dc89f6ec95a7bcee6a30ab9788c2f5cf2861ba`. It passed local check/reward and hosted-room connection/reconnect smoke. Obtain the exact validated archive from the [RC1 release](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/tag/v0.0.106-rc1), verify its `SHA256.txt`, and retain its dependency notices, build provenance and patch. The ordinary upstream DLL has not been validated as interchangeable. Back up the installed DLL before replacing it.
 
 Do not mix REFramework Lua versions, old AP clients, or a seed generated with an incompatible APWorld/protocol. This release intentionally contains no research/debug autorun modules.
 
-## Files to download from the RC1 GitHub Actions artifact
+## Files to download
 
-From the same successful workflow run:
+Download the matching files from the [RC1 release](https://github.com/Alkarun/MHWilds-Archipelago-Public/releases/tag/v0.0.106-rc1):
 
 | File | Purpose |
 | --- | --- |
@@ -24,8 +24,9 @@ From the same successful workflow run:
 | `mhwilds-0.0.24.apworld` | Custom Archipelago world for local seed generation |
 | `SHA256-0.0.106-0.0.24.txt` | Checksums for **all three** release payloads |
 | `MHWilds-Archipelago-bazaar-on-0.0.106.zip` | Optional Bazar (292 rows, no hunt materials) |
+| `MHWildsAP-lua-apclientpp-v0.6.5-ref-lua543-msvc-x64.zip` | Required compatible native bridge, with its own checksums and notices |
 
-GitHub Actions itself bundles these into an **artifact ZIP**. First unzip the GitHub artifact, then unzip the **client** ZIP and, only if needed, **one** Bazar ZIP.
+Players download the individual release files directly; no GitHub Actions artifact or development tools are needed. Keep the native bridge archive's notices and provenance. The source-build workflow also produces a wrapper ZIP for maintainers.
 
 ## Install on each PC
 
