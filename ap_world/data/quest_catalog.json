@@ -1,0 +1,2804 @@
+{
+  "schema_version": 1,
+  "source": "Monster Hunter Wilds runtime / REFramework",
+  "mission_enum_count": 762,
+  "valid_quest_count": 206,
+  "quests": [
+    {
+      "id": 2,
+      "enum_names": [
+        "MISSION_001030"
+      ],
+      "title": "Situation délicate",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        19
+      ]
+    },
+    {
+      "id": 7,
+      "enum_names": [
+        "MISSION_001050"
+      ],
+      "title": "Le feu aux trousses",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        20
+      ]
+    },
+    {
+      "id": 11,
+      "enum_names": [
+        "MISSION_001080"
+      ],
+      "title": "Scène de rose et d'épine",
+      "mission_type": 0,
+      "stage": 1,
+      "level": 1,
+      "target_em_ids": [
+        21
+      ]
+    },
+    {
+      "id": 13,
+      "enum_names": [
+        "MISSION_001100"
+      ],
+      "title": "Chasse au Congalala",
+      "mission_type": 0,
+      "stage": 1,
+      "level": 1,
+      "target_em_ids": [
+        6
+      ]
+    },
+    {
+      "id": 16,
+      "enum_names": [
+        "MISSION_001130"
+      ],
+      "title": "Balahara des sables",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        18
+      ]
+    },
+    {
+      "id": 17,
+      "enum_names": [
+        "MISSION_001135"
+      ],
+      "title": "Le chef de la meute",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        16
+      ]
+    },
+    {
+      "id": 19,
+      "enum_names": [
+        "MISSION_002150"
+      ],
+      "title": "Terreur des profondeurs",
+      "mission_type": 0,
+      "stage": 1,
+      "level": 2,
+      "target_em_ids": [
+        24
+      ]
+    },
+    {
+      "id": 23,
+      "enum_names": [
+        "MISSION_002190"
+      ],
+      "title": "Au bord de l'explosion",
+      "mission_type": 0,
+      "stage": 2,
+      "level": 2,
+      "target_em_ids": [
+        22
+      ]
+    },
+    {
+      "id": 25,
+      "enum_names": [
+        "MISSION_003210"
+      ],
+      "title": "Les éclairs de la colère",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 2,
+      "target_em_ids": [
+        23
+      ]
+    },
+    {
+      "id": 27,
+      "enum_names": [
+        "MISSION_003230"
+      ],
+      "title": "L'assassin silencieux et rusé",
+      "mission_type": 0,
+      "stage": 3,
+      "level": 2,
+      "target_em_ids": [
+        9
+      ]
+    },
+    {
+      "id": 29,
+      "enum_names": [
+        "MISSION_003240"
+      ],
+      "title": "Combattre ou fuir",
+      "mission_type": 0,
+      "stage": 3,
+      "level": 2,
+      "target_em_ids": [
+        29
+      ]
+    },
+    {
+      "id": 31,
+      "enum_names": [
+        "MISSION_003250"
+      ],
+      "title": "Les Ajarakan s'enflamment",
+      "mission_type": 0,
+      "stage": 2,
+      "level": 2,
+      "target_em_ids": [
+        26
+      ]
+    },
+    {
+      "id": 33,
+      "enum_names": [
+        "MISSION_003260"
+      ],
+      "title": "La Flamme noire apparaît en silence",
+      "mission_type": 0,
+      "stage": 2,
+      "level": 3,
+      "target_em_ids": [
+        25
+      ]
+    },
+    {
+      "id": 35,
+      "enum_names": [
+        "MISSION_004270"
+      ],
+      "title": "Rencontre inquiétante",
+      "mission_type": 0,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        17
+      ]
+    },
+    {
+      "id": 37,
+      "enum_names": [
+        "MISSION_004290"
+      ],
+      "title": "Le blanc monarque",
+      "mission_type": 0,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        2
+      ]
+    },
+    {
+      "id": 39,
+      "enum_names": [
+        "MISSION_004310"
+      ],
+      "title": "Rencontre avec le Spectre",
+      "mission_type": 0,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        28
+      ]
+    },
+    {
+      "id": 41,
+      "enum_names": [
+        "MISSION_004320"
+      ],
+      "title": "L'épreuve des Cimes",
+      "mission_type": 0,
+      "stage": 10,
+      "level": 3,
+      "target_em_ids": [
+        30
+      ]
+    },
+    {
+      "id": 44,
+      "enum_names": [
+        "MISSION_005340"
+      ],
+      "title": "Sentinelle de l'ancienne capitale",
+      "mission_type": 0,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        15
+      ]
+    },
+    {
+      "id": 45,
+      "enum_names": [
+        "MISSION_005350"
+      ],
+      "title": "Tapi dans le néant",
+      "mission_type": 0,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        31
+      ]
+    },
+    {
+      "id": 47,
+      "enum_names": [
+        "MISSION_005360"
+      ],
+      "title": "Le rêve blafard d'une ombre solitaire",
+      "mission_type": 0,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        28
+      ]
+    },
+    {
+      "id": 51,
+      "enum_names": [
+        "MISSION_005390"
+      ],
+      "title": "Zoh Shia Gardien",
+      "mission_type": 0,
+      "stage": 11,
+      "level": 3,
+      "target_em_ids": [
+        32
+      ]
+    },
+    {
+      "id": 53,
+      "enum_names": [
+        "MISSION_006015"
+      ],
+      "title": "L'attrait de l'abondance",
+      "mission_type": 0,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        4
+      ]
+    },
+    {
+      "id": 56,
+      "enum_names": [
+        "MISSION_006025"
+      ],
+      "title": "Enquêter sur l'ombre en furie",
+      "mission_type": 0,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        9
+      ]
+    },
+    {
+      "id": 59,
+      "enum_names": [
+        "MISSION_007035"
+      ],
+      "title": "Fleurs foudroyantes",
+      "mission_type": 0,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        14,
+        21
+      ]
+    },
+    {
+      "id": 63,
+      "enum_names": [
+        "MISSION_008055"
+      ],
+      "title": "Un seigneur gelé au bord du gouffre",
+      "mission_type": 0,
+      "stage": 10,
+      "level": 6,
+      "target_em_ids": [
+        30
+      ]
+    },
+    {
+      "id": 67,
+      "enum_names": [
+        "MISSION_009075"
+      ],
+      "title": "Rey Dau rugissant",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 6,
+      "target_em_ids": [
+        23
+      ]
+    },
+    {
+      "id": 69,
+      "enum_names": [
+        "MISSION_009085"
+      ],
+      "title": "Forêt emportée par les flots",
+      "mission_type": 0,
+      "stage": 1,
+      "level": 6,
+      "target_em_ids": [
+        24
+      ]
+    },
+    {
+      "id": 71,
+      "enum_names": [
+        "MISSION_009095"
+      ],
+      "title": "La Terre brûle à nouveau",
+      "mission_type": 0,
+      "stage": 2,
+      "level": 6,
+      "target_em_ids": [
+        25
+      ]
+    },
+    {
+      "id": 73,
+      "enum_names": [
+        "MISSION_010115"
+      ],
+      "title": "Sous un voile noir",
+      "mission_type": 0,
+      "stage": 3,
+      "level": 6,
+      "target_em_ids": [
+        10,
+        7
+      ]
+    },
+    {
+      "id": 75,
+      "enum_names": [
+        "MISSION_011125"
+      ],
+      "title": "Se réveiller d'un songe",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 7,
+      "target_em_ids": [
+        27
+      ]
+    },
+    {
+      "id": 76,
+      "enum_names": [
+        "MISSION_101000"
+      ],
+      "title": "Attention au Chatacabra",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        19
+      ]
+    },
+    {
+      "id": 77,
+      "enum_names": [
+        "MISSION_101001"
+      ],
+      "title": "Insectes dans le désert",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        43
+      ]
+    },
+    {
+      "id": 78,
+      "enum_names": [
+        "MISSION_101002"
+      ],
+      "title": "Pyromane",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        20
+      ]
+    },
+    {
+      "id": 79,
+      "enum_names": [
+        "MISSION_101003"
+      ],
+      "title": "Privés de désert",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        44
+      ]
+    },
+    {
+      "id": 80,
+      "enum_names": [
+        "MISSION_101004"
+      ],
+      "title": "Qui s'y frotte...",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 1,
+      "target_em_ids": [
+        21
+      ]
+    },
+    {
+      "id": 81,
+      "enum_names": [
+        "MISSION_101005"
+      ],
+      "title": "Lutte en nuances de rose",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 1,
+      "target_em_ids": [
+        6
+      ]
+    },
+    {
+      "id": 82,
+      "enum_names": [
+        "MISSION_101006"
+      ],
+      "title": "Affutés comme des lames",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 1,
+      "target_em_ids": [
+        47
+      ]
+    },
+    {
+      "id": 83,
+      "enum_names": [
+        "MISSION_101007"
+      ],
+      "title": "Insectes dans la Forêt écarlate",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 1,
+      "target_em_ids": [
+        35
+      ]
+    },
+    {
+      "id": 84,
+      "enum_names": [
+        "MISSION_101008"
+      ],
+      "title": "Vagues de sable",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        18
+      ]
+    },
+    {
+      "id": 85,
+      "enum_names": [
+        "MISSION_101009"
+      ],
+      "title": "Hors-la-loi sylvestre",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 1,
+      "target_em_ids": [
+        16
+      ]
+    },
+    {
+      "id": 86,
+      "enum_names": [
+        "MISSION_102000"
+      ],
+      "title": "Sous couvert de la marée",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 2,
+      "target_em_ids": [
+        24
+      ]
+    },
+    {
+      "id": 87,
+      "enum_names": [
+        "MISSION_102001"
+      ],
+      "title": "Explosion dans le Bassin pétrolier",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 2,
+      "target_em_ids": [
+        22
+      ]
+    },
+    {
+      "id": 88,
+      "enum_names": [
+        "MISSION_102002"
+      ],
+      "title": "La marche du Kranodath",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 2,
+      "target_em_ids": [
+        49
+      ]
+    },
+    {
+      "id": 89,
+      "enum_names": [
+        "MISSION_102003"
+      ],
+      "title": "Sultan des sables",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 2,
+      "target_em_ids": [
+        23
+      ]
+    },
+    {
+      "id": 90,
+      "enum_names": [
+        "MISSION_102004"
+      ],
+      "title": "Danse des ombres",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 2,
+      "target_em_ids": [
+        9
+      ]
+    },
+    {
+      "id": 91,
+      "enum_names": [
+        "MISSION_102005"
+      ],
+      "title": "L'envol de la flotte",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 2,
+      "target_em_ids": [
+        29
+      ]
+    },
+    {
+      "id": 92,
+      "enum_names": [
+        "MISSION_102006"
+      ],
+      "title": "Insectes dans les Falaises",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 2,
+      "target_em_ids": [
+        50
+      ]
+    },
+    {
+      "id": 93,
+      "enum_names": [
+        "MISSION_102007"
+      ],
+      "title": "Simien ardent",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 2,
+      "target_em_ids": [
+        26
+      ]
+    },
+    {
+      "id": 94,
+      "enum_names": [
+        "MISSION_103000"
+      ],
+      "title": "Flammes rampantes",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 3,
+      "target_em_ids": [
+        25
+      ]
+    },
+    {
+      "id": 95,
+      "enum_names": [
+        "MISSION_103001"
+      ],
+      "title": "Plainte de la bête pâle",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        17
+      ]
+    },
+    {
+      "id": 96,
+      "enum_names": [
+        "MISSION_103002"
+      ],
+      "title": "Son règne éternel",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        2
+      ]
+    },
+    {
+      "id": 97,
+      "enum_names": [
+        "MISSION_103003"
+      ],
+      "title": "Déploie tes ailes",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        55
+      ]
+    },
+    {
+      "id": 98,
+      "enum_names": [
+        "MISSION_103004"
+      ],
+      "title": "Des yeux rouges dans la nuit",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        15
+      ]
+    },
+    {
+      "id": 99,
+      "enum_names": [
+        "MISSION_103005"
+      ],
+      "title": "Dévoreur du vide",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 3,
+      "target_em_ids": [
+        31
+      ]
+    },
+    {
+      "id": 100,
+      "enum_names": [
+        "MISSION_104000"
+      ],
+      "title": "Une lutte vaine",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        19
+      ]
+    },
+    {
+      "id": 101,
+      "enum_names": [
+        "MISSION_104001"
+      ],
+      "title": "Attrape-moi si tu peux",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        20
+      ]
+    },
+    {
+      "id": 102,
+      "enum_names": [
+        "MISSION_104002"
+      ],
+      "title": "Fleur du repos éternel",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        21
+      ]
+    },
+    {
+      "id": 103,
+      "enum_names": [
+        "MISSION_104003"
+      ],
+      "title": "Flatulence frivole",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        6
+      ]
+    },
+    {
+      "id": 104,
+      "enum_names": [
+        "MISSION_104004"
+      ],
+      "title": "Traversée du désert",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        18
+      ]
+    },
+    {
+      "id": 105,
+      "enum_names": [
+        "MISSION_104005"
+      ],
+      "title": "Profusion de poison",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 4,
+      "target_em_ids": [
+        22
+      ]
+    },
+    {
+      "id": 106,
+      "enum_names": [
+        "MISSION_104006"
+      ],
+      "title": "Le terrain de chasse de la Nerscylla",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 4,
+      "target_em_ids": [
+        9
+      ]
+    },
+    {
+      "id": 107,
+      "enum_names": [
+        "MISSION_104007"
+      ],
+      "title": "Victoire éphémère",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 4,
+      "target_em_ids": [
+        29
+      ]
+    },
+    {
+      "id": 109,
+      "enum_names": [
+        "MISSION_104009"
+      ],
+      "title": "Vive la reine",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        0
+      ]
+    },
+    {
+      "id": 110,
+      "enum_names": [
+        "MISSION_104010"
+      ],
+      "title": "Poison mystérieux",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 4,
+      "target_em_ids": [
+        5
+      ]
+    },
+    {
+      "id": 111,
+      "enum_names": [
+        "MISSION_104011"
+      ],
+      "title": "Il est temps d'exorciser",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        43
+      ]
+    },
+    {
+      "id": 112,
+      "enum_names": [
+        "MISSION_104012"
+      ],
+      "title": "Un vœu à respecter",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        44
+      ]
+    },
+    {
+      "id": 113,
+      "enum_names": [
+        "MISSION_104013"
+      ],
+      "title": "Une équipe de choc",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        47
+      ]
+    },
+    {
+      "id": 114,
+      "enum_names": [
+        "MISSION_104014"
+      ],
+      "title": "Capriccio de Vespoid",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        35
+      ]
+    },
+    {
+      "id": 115,
+      "enum_names": [
+        "MISSION_105000"
+      ],
+      "title": "Chasse au Doshaguma",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        16
+      ]
+    },
+    {
+      "id": 116,
+      "enum_names": [
+        "MISSION_105001"
+      ],
+      "title": "Destruction du désespoir",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 5,
+      "target_em_ids": [
+        26
+      ]
+    },
+    {
+      "id": 117,
+      "enum_names": [
+        "MISSION_105002"
+      ],
+      "title": "Combat contre le Doshaguma blanc !",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        17
+      ]
+    },
+    {
+      "id": 118,
+      "enum_names": [
+        "MISSION_105003"
+      ],
+      "title": "Le retour triomphal du roi",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        2
+      ]
+    },
+    {
+      "id": 119,
+      "enum_names": [
+        "MISSION_105004"
+      ],
+      "title": "Blanches lamentations",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        15
+      ]
+    },
+    {
+      "id": 120,
+      "enum_names": [
+        "MISSION_105005"
+      ],
+      "title": "Contradiction",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        31
+      ]
+    },
+    {
+      "id": 121,
+      "enum_names": [
+        "MISSION_105006"
+      ],
+      "title": "Coup de tonnerre",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        14
+      ]
+    },
+    {
+      "id": 123,
+      "enum_names": [
+        "MISSION_105008"
+      ],
+      "title": "Une montagne pour armure",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 5,
+      "target_em_ids": [
+        3
+      ]
+    },
+    {
+      "id": 124,
+      "enum_names": [
+        "MISSION_105009"
+      ],
+      "title": "Blangonga en balade",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 5,
+      "target_em_ids": [
+        7
+      ]
+    },
+    {
+      "id": 125,
+      "enum_names": [
+        "MISSION_105010"
+      ],
+      "title": "Roi des cieux",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        1
+      ]
+    },
+    {
+      "id": 126,
+      "enum_names": [
+        "MISSION_105011"
+      ],
+      "title": "Une tête sacrément dure !",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 4,
+      "target_em_ids": [
+        49
+      ]
+    },
+    {
+      "id": 127,
+      "enum_names": [
+        "MISSION_105012"
+      ],
+      "title": "Mangeurs de rêves",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 4,
+      "target_em_ids": [
+        50
+      ]
+    },
+    {
+      "id": 128,
+      "enum_names": [
+        "MISSION_106000"
+      ],
+      "title": "Un voile bien épais !",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 6,
+      "target_em_ids": [
+        24
+      ]
+    },
+    {
+      "id": 129,
+      "enum_names": [
+        "MISSION_106001"
+      ],
+      "title": "Quand la poussière retombera...",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 6,
+      "target_em_ids": [
+        23
+      ]
+    },
+    {
+      "id": 130,
+      "enum_names": [
+        "MISSION_106002"
+      ],
+      "title": "Sombre sarcasme",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 6,
+      "target_em_ids": [
+        25
+      ]
+    },
+    {
+      "id": 131,
+      "enum_names": [
+        "MISSION_106003"
+      ],
+      "title": "Gare aux gelées",
+      "mission_type": 2,
+      "stage": 10,
+      "level": 6,
+      "target_em_ids": [
+        30
+      ]
+    },
+    {
+      "id": 132,
+      "enum_names": [
+        "MISSION_106004"
+      ],
+      "title": "Profondeurs brumeuses",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 6,
+      "target_em_ids": [
+        10
+      ]
+    },
+    {
+      "id": 133,
+      "enum_names": [
+        "MISSION_106005"
+      ],
+      "title": "Petites plumes blanches",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        55
+      ]
+    },
+    {
+      "id": 135,
+      "enum_names": [
+        "MISSION_107000"
+      ],
+      "title": "Les chaînes de la vie",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 7,
+      "target_em_ids": [
+        27
+      ]
+    },
+    {
+      "id": 136,
+      "enum_names": [
+        "MISSION_199000"
+      ],
+      "title": "<REF Mission501040_000>",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        20
+      ]
+    },
+    {
+      "id": 137,
+      "enum_names": [
+        "MISSION_199001"
+      ],
+      "title": "<REF Mission507010_000>",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 5,
+      "target_em_ids": [
+        18
+      ]
+    },
+    {
+      "id": 138,
+      "enum_names": [
+        "MISSION_199002"
+      ],
+      "title": "<REF Mission506050_000>",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        21
+      ]
+    },
+    {
+      "id": 139,
+      "enum_names": [
+        "MISSION_199003"
+      ],
+      "title": "<REF Mission506090_000>",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 4,
+      "target_em_ids": [
+        4
+      ]
+    },
+    {
+      "id": 140,
+      "enum_names": [
+        "MISSION_199004"
+      ],
+      "title": "<REF Mission506100_000>",
+      "mission_type": 2,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        29,
+        29
+      ]
+    },
+    {
+      "id": 144,
+      "enum_names": [
+        "MISSION_199008"
+      ],
+      "title": "<REF Mission507040_000>",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 5,
+      "target_em_ids": [
+        3
+      ]
+    },
+    {
+      "id": 145,
+      "enum_names": [
+        "MISSION_199009"
+      ],
+      "title": "<REF Mission507050_000>",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 5,
+      "target_em_ids": [
+        7
+      ]
+    },
+    {
+      "id": 146,
+      "enum_names": [
+        "MISSION_199010"
+      ],
+      "title": "<REF Mission507060_000>",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        17
+      ]
+    },
+    {
+      "id": 147,
+      "enum_names": [
+        "MISSION_199011"
+      ],
+      "title": "<REF Mission507070_000>",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        31
+      ]
+    },
+    {
+      "id": 148,
+      "enum_names": [
+        "MISSION_199012"
+      ],
+      "title": "<REF Mission507080_000>",
+      "mission_type": 2,
+      "stage": 9,
+      "level": 5,
+      "target_em_ids": [
+        26,
+        26
+      ]
+    },
+    {
+      "id": 149,
+      "enum_names": [
+        "MISSION_199013"
+      ],
+      "title": "<REF Mission501050_000>",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        15
+      ]
+    },
+    {
+      "id": 150,
+      "enum_names": [
+        "MISSION_199014"
+      ],
+      "title": "<REF Mission508010_000>",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 5,
+      "target_em_ids": [
+        0,
+        20
+      ]
+    },
+    {
+      "id": 151,
+      "enum_names": [
+        "MISSION_199015"
+      ],
+      "title": "<REF Mission508020_000>",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        21,
+        6
+      ]
+    },
+    {
+      "id": 152,
+      "enum_names": [
+        "MISSION_199016"
+      ],
+      "title": "<REF Mission508030_000>",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 6,
+      "target_em_ids": [
+        26,
+        3
+      ]
+    },
+    {
+      "id": 153,
+      "enum_names": [
+        "MISSION_199017"
+      ],
+      "title": "<REF Mission508040_000>",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 6,
+      "target_em_ids": [
+        7,
+        29
+      ]
+    },
+    {
+      "id": 154,
+      "enum_names": [
+        "MISSION_199018"
+      ],
+      "title": "<REF Mission508050_000>",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 6,
+      "target_em_ids": [
+        31,
+        15
+      ]
+    },
+    {
+      "id": 414,
+      "enum_names": [
+        "MISSION_700015"
+      ],
+      "title": "Danse aquatique",
+      "mission_type": 0,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        13
+      ]
+    },
+    {
+      "id": 416,
+      "enum_names": [
+        "MISSION_700025"
+      ],
+      "title": "Germination",
+      "mission_type": 0,
+      "stage": 11,
+      "level": 8,
+      "target_em_ids": [
+        32
+      ]
+    },
+    {
+      "id": 418,
+      "enum_names": [
+        "MISSION_600000"
+      ],
+      "title": "螺旋とうねりの試運転",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 1,
+      "target_em_ids": [
+        18
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 419,
+      "enum_names": [
+        "MISSION_600001"
+      ],
+      "title": "暗闇からケミーコス",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 2,
+      "target_em_ids": [
+        22
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 420,
+      "enum_names": [
+        "MISSION_600002"
+      ],
+      "title": "豊穣清浄、怪鳥上々",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 4,
+      "target_em_ids": [
+        4
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 421,
+      "enum_names": [
+        "MISSION_600003"
+      ],
+      "title": "砂がくれにし夜半の火影",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        0
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 424,
+      "enum_names": [
+        "MISSION_600006"
+      ],
+      "title": "その舌はとても強情",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 5,
+      "target_em_ids": [
+        19
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 425,
+      "enum_names": [
+        "MISSION_600007"
+      ],
+      "title": "バヨネットが踊る雨",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        21
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 426,
+      "enum_names": [
+        "MISSION_600008"
+      ],
+      "title": "砂傷だらけの荒者魂",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 5,
+      "target_em_ids": [
+        16
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 427,
+      "enum_names": [
+        "MISSION_105013"
+      ],
+      "title": "Fleurs rouges en ébullition",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        13
+      ]
+    },
+    {
+      "id": 428,
+      "enum_names": [
+        "MISSION_204000"
+      ],
+      "title": "Arène : <EMID EM0152_00_0>",
+      "mission_type": 8,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        19
+      ]
+    },
+    {
+      "id": 429,
+      "enum_names": [
+        "MISSION_204001"
+      ],
+      "title": "Arène : Rathian",
+      "mission_type": 8,
+      "stage": 9,
+      "level": 5,
+      "target_em_ids": [
+        0
+      ]
+    },
+    {
+      "id": 450,
+      "enum_names": [
+        "MISSION_600100"
+      ],
+      "title": "無言の閃耀",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 8,
+      "target_em_ids": [
+        23
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 451,
+      "enum_names": [
+        "MISSION_600101"
+      ],
+      "title": "<REF EnemyText_JP_NAME_EM0153_00_0>はいつ歌う？",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 4,
+      "target_em_ids": [
+        20
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 452,
+      "enum_names": [
+        "MISSION_600102"
+      ],
+      "title": "封印を解いた暴れん坊",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        14
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 453,
+      "enum_names": [
+        "MISSION_600103"
+      ],
+      "title": "カラボスの娘達",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        21,
+        21
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 454,
+      "enum_names": [
+        "MISSION_600104"
+      ],
+      "title": "その閃光は私に効かない",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 6,
+      "target_em_ids": [
+        31
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 459,
+      "enum_names": [
+        "MISSION_600109"
+      ],
+      "title": "哀愁と暴虐の白き獣",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 5,
+      "target_em_ids": [
+        17
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 460,
+      "enum_names": [
+        "MISSION_600110"
+      ],
+      "title": "異国の空と王",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 6,
+      "target_em_ids": [
+        2
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 496,
+      "enum_names": [
+        "MISSION_610000"
+      ],
+      "title": "三人寄れば<EMID EM0153_00_0>！",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        20,
+        20,
+        20
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 497,
+      "enum_names": [
+        "MISSION_620005"
+      ],
+      "title": "毒をもって毒が二倍",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 4,
+      "target_em_ids": [
+        5,
+        22
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 498,
+      "enum_names": [
+        "MISSION_620006"
+      ],
+      "title": "桃色気分が私を焦がす",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        6,
+        0
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 521,
+      "enum_names": [
+        "MISSION_205000"
+      ],
+      "title": "Force démoniaque",
+      "mission_type": 8,
+      "stage": 9,
+      "level": 5,
+      "target_em_ids": [
+        26
+      ]
+    },
+    {
+      "id": 524,
+      "enum_names": [
+        "MISSION_720015"
+      ],
+      "title": "Même la forêt tremble",
+      "mission_type": 0,
+      "stage": 1,
+      "level": 6,
+      "target_em_ids": [
+        8
+      ]
+    },
+    {
+      "id": 526,
+      "enum_names": [
+        "MISSION_720025"
+      ],
+      "title": "Des ailes fendant le ciel",
+      "mission_type": 0,
+      "stage": 0,
+      "level": 6,
+      "target_em_ids": [
+        11
+      ]
+    },
+    {
+      "id": 528,
+      "enum_names": [
+        "MISSION_730015"
+      ],
+      "title": "Une vérification discrète",
+      "mission_type": 0,
+      "stage": 3,
+      "level": 7,
+      "target_em_ids": [
+        9
+      ]
+    },
+    {
+      "id": 530,
+      "enum_names": [
+        "MISSION_730025"
+      ],
+      "title": "La menace venue des étoiles",
+      "mission_type": 0,
+      "stage": 10,
+      "level": 8,
+      "target_em_ids": [
+        34
+      ]
+    },
+    {
+      "id": 531,
+      "enum_names": [
+        "MISSION_205001"
+      ],
+      "title": "La vraie force",
+      "mission_type": 8,
+      "stage": 9,
+      "level": 5,
+      "target_em_ids": [
+        26
+      ]
+    },
+    {
+      "id": 532,
+      "enum_names": [
+        "MISSION_610001"
+      ],
+      "title": "森の覇者、それは<REF EnemyText_NAME_EM0008_00_0>",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        4
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 533,
+      "enum_names": [
+        "MISSION_106007"
+      ],
+      "title": "Le seigneur des mers",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 6,
+      "target_em_ids": [
+        8
+      ]
+    },
+    {
+      "id": 534,
+      "enum_names": [
+        "MISSION_106008"
+      ],
+      "title": "Mille lames scintillantes",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 6,
+      "target_em_ids": [
+        11
+      ]
+    },
+    {
+      "id": 535,
+      "enum_names": [
+        "MISSION_620000"
+      ],
+      "title": "漣の古き都に眠れば愛し",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 8,
+      "target_em_ids": [
+        24
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 537,
+      "enum_names": [
+        "MISSION_620001"
+      ],
+      "title": "燃えろ、ネイキッドボディ",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 6,
+      "target_em_ids": [
+        25
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 538,
+      "enum_names": [
+        "MISSION_620002"
+      ],
+      "title": "大好物は鉱石です！！",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 8,
+      "target_em_ids": [
+        3,
+        3
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 539,
+      "enum_names": [
+        "MISSION_620003"
+      ],
+      "title": "蛮行容貌",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 5,
+      "target_em_ids": [
+        16
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 540,
+      "enum_names": [
+        "MISSION_620004"
+      ],
+      "title": "白い暴れん坊、手に負えない",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 6,
+      "target_em_ids": [
+        14
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 541,
+      "enum_names": [
+        "MISSION_620007"
+      ],
+      "title": "千の光はすべて刃",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 6,
+      "target_em_ids": [
+        11
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 542,
+      "enum_names": [
+        "MISSION_620008"
+      ],
+      "title": "白き王子の豪勇魂",
+      "mission_type": 6,
+      "stage": 3,
+      "level": 6,
+      "target_em_ids": [
+        7
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 543,
+      "enum_names": [
+        "MISSION_620009"
+      ],
+      "title": "収棘のエニグマ",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 6,
+      "target_em_ids": [
+        31
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 544,
+      "enum_names": [
+        "MISSION_620010"
+      ],
+      "title": "解き放たれた兇爪",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 6,
+      "target_em_ids": [
+        15
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 546,
+      "enum_names": [
+        "MISSION_630000"
+      ],
+      "title": "闇き漁火よ、呪われてあれ",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 9,
+      "target_em_ids": [
+        25
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 548,
+      "enum_names": [
+        "MISSION_630001"
+      ],
+      "title": "狂威の食うか食われるか",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 8,
+      "target_em_ids": [
+        9,
+        5
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 549,
+      "enum_names": [
+        "MISSION_630002"
+      ],
+      "title": "桃毛達も歌う恋歌",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 5,
+      "target_em_ids": [
+        6,
+        6,
+        6
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 550,
+      "enum_names": [
+        "MISSION_630003"
+      ],
+      "title": "竜都の中心で肉を焦がした者",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 8,
+      "target_em_ids": [
+        20,
+        1
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 551,
+      "enum_names": [
+        "MISSION_630004"
+      ],
+      "title": "<EMID EM0161_00_0>達の収穫祭",
+      "mission_type": 6,
+      "stage": 3,
+      "level": 4,
+      "target_em_ids": [
+        29,
+        29,
+        29
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 552,
+      "enum_names": [
+        "MISSION_630005"
+      ],
+      "title": "ぬるい光は私に不要",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 8,
+      "target_em_ids": [
+        5
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 553,
+      "enum_names": [
+        "MISSION_630006"
+      ],
+      "title": "主亡き爪",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 8,
+      "target_em_ids": [
+        15
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 554,
+      "enum_names": [
+        "MISSION_630007"
+      ],
+      "title": "零式<EMID EM0166_00_0>検証戦",
+      "mission_type": 6,
+      "stage": 10,
+      "level": 9,
+      "target_em_ids": [
+        34
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 556,
+      "enum_names": [
+        "MISSION_640000"
+      ],
+      "title": "ジュデッカの心臓",
+      "mission_type": 6,
+      "stage": 10,
+      "level": 9,
+      "target_em_ids": [
+        30
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 558,
+      "enum_names": [
+        "MISSION_650000"
+      ],
+      "title": "孤独から出でし君という自由",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 10,
+      "target_em_ids": [
+        27
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 560,
+      "enum_names": [
+        "MISSION_640002"
+      ],
+      "title": "霜烈のホワイトアウト",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 8,
+      "target_em_ids": [
+        7,
+        7,
+        7
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 561,
+      "enum_names": [
+        "MISSION_640003"
+      ],
+      "title": "長いものには巻かれてござれ",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 8,
+      "target_em_ids": [
+        13,
+        18
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 562,
+      "enum_names": [
+        "MISSION_640004"
+      ],
+      "title": "痺れる森の野獣",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 8,
+      "target_em_ids": [
+        21,
+        16
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 563,
+      "enum_names": [
+        "MISSION_640005"
+      ],
+      "title": "光彩陸離の輝きよ！",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 8,
+      "target_em_ids": [
+        5,
+        23
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 564,
+      "enum_names": [
+        "MISSION_640006"
+      ],
+      "title": "王と私は眩闇を知る",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 8,
+      "target_em_ids": [
+        2,
+        1
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 565,
+      "enum_names": [
+        "MISSION_640007"
+      ],
+      "title": "天滄無窮",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 7,
+      "target_em_ids": [
+        8,
+        1
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 571,
+      "enum_names": [
+        "MISSION_640001"
+      ],
+      "title": "七色のかばね",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        43
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 572,
+      "enum_names": [
+        "MISSION_650001"
+      ],
+      "title": "<EMID EM0155_00_0>は泣いてない",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 10,
+      "target_em_ids": [
+        22
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 574,
+      "enum_names": [
+        "MISSION_109000"
+      ],
+      "title": "Blues du vent et du sable",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 9,
+      "target_em_ids": [
+        16,
+        11,
+        23
+      ]
+    },
+    {
+      "id": 575,
+      "enum_names": [
+        "MISSION_109001"
+      ],
+      "title": "Sérénade de l'eau écarlate",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 9,
+      "target_em_ids": [
+        13,
+        8,
+        24
+      ]
+    },
+    {
+      "id": 576,
+      "enum_names": [
+        "MISSION_109002"
+      ],
+      "title": "Tango des vies ardentes",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 9,
+      "target_em_ids": [
+        26,
+        1,
+        25
+      ]
+    },
+    {
+      "id": 579,
+      "enum_names": [
+        "MISSION_109005"
+      ],
+      "title": "Preuve d'héroïsme",
+      "mission_type": 2,
+      "stage": 9,
+      "level": 10,
+      "target_em_ids": [
+        23,
+        24,
+        25,
+        27
+      ]
+    },
+    {
+      "id": 580,
+      "enum_names": [
+        "MISSION_620011"
+      ],
+      "title": "碧落に咆を奏でたり",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 5,
+      "target_em_ids": [
+        1
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 582,
+      "enum_names": [
+        "MISSION_107001"
+      ],
+      "title": "Création incomplète",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 7,
+      "target_em_ids": [
+        9
+      ]
+    },
+    {
+      "id": 583,
+      "enum_names": [
+        "MISSION_107002"
+      ],
+      "title": "L'arme errante",
+      "mission_type": 2,
+      "stage": 10,
+      "level": 8,
+      "target_em_ids": [
+        34
+      ]
+    },
+    {
+      "id": 584,
+      "enum_names": [
+        "MISSION_640008"
+      ],
+      "title": "咎は戦禍に睡臥する",
+      "mission_type": 6,
+      "stage": 13,
+      "level": 9,
+      "target_em_ids": [
+        12
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 585,
+      "enum_names": [
+        "MISSION_641003"
+      ],
+      "title": "イベント：夢に生きた者の階段",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 7,
+      "target_em_ids": [
+        16,
+        23,
+        27
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 586,
+      "enum_names": [
+        "MISSION_630009"
+      ],
+      "title": "暴れん坊、ここに極まれり",
+      "mission_type": 6,
+      "stage": 4,
+      "level": 9,
+      "target_em_ids": [
+        14
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 587,
+      "enum_names": [
+        "MISSION_630010"
+      ],
+      "title": "白髭妍哉",
+      "mission_type": 6,
+      "stage": 3,
+      "level": 9,
+      "target_em_ids": [
+        7
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 588,
+      "enum_names": [
+        "MISSION_630011"
+      ],
+      "title": "調伏の獣",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 9,
+      "target_em_ids": [
+        26
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 589,
+      "enum_names": [
+        "MISSION_640009"
+      ],
+      "title": "快気怪鳥の快進撃",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 9,
+      "target_em_ids": [
+        4
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 590,
+      "enum_names": [
+        "MISSION_640010"
+      ],
+      "title": "狼藉なるものの武弁",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 9,
+      "target_em_ids": [
+        16
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 591,
+      "enum_names": [
+        "MISSION_640011"
+      ],
+      "title": "特殊任務・<EMID EM0078_00_0>の討伐",
+      "mission_type": 6,
+      "stage": 13,
+      "level": 10,
+      "target_em_ids": [
+        12
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 594,
+      "enum_names": [
+        "MISSION_621001"
+      ],
+      "title": "イベント：頂への導火線",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        20
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 595,
+      "enum_names": [
+        "MISSION_621002"
+      ],
+      "title": "イベント：真の王たる者とは",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 5,
+      "target_em_ids": [
+        1
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 596,
+      "enum_names": [
+        "MISSION_631001"
+      ],
+      "title": "イベント：固い鎧と君の意志",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 5,
+      "target_em_ids": [
+        3
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 597,
+      "enum_names": [
+        "MISSION_631002"
+      ],
+      "title": "イベント：八種の黒詛",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 6,
+      "target_em_ids": [
+        25
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 598,
+      "enum_names": [
+        "MISSION_641001"
+      ],
+      "title": "イベント：金の果実を欲す鳥",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 4,
+      "target_em_ids": [
+        21,
+        4
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 599,
+      "enum_names": [
+        "MISSION_641002"
+      ],
+      "title": "イベント：ひらけ昏の門",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 6,
+      "target_em_ids": [
+        10
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 600,
+      "enum_names": [
+        "MISSION_109006"
+      ],
+      "title": "Exercice de chasse : Rey Dau alpha",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 9,
+      "target_em_ids": [
+        23
+      ]
+    },
+    {
+      "id": 601,
+      "enum_names": [
+        "MISSION_109007"
+      ],
+      "title": "Exercice de chasse : Uth Duna alpha",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 9,
+      "target_em_ids": [
+        24
+      ]
+    },
+    {
+      "id": 602,
+      "enum_names": [
+        "MISSION_109008"
+      ],
+      "title": "Exercice de chasse : Nu Udra alpha",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 9,
+      "target_em_ids": [
+        25
+      ]
+    },
+    {
+      "id": 603,
+      "enum_names": [
+        "MISSION_109009"
+      ],
+      "title": "Exercice de chasse : Jin Dahaad alpha",
+      "mission_type": 2,
+      "stage": 10,
+      "level": 9,
+      "target_em_ids": [
+        30
+      ]
+    },
+    {
+      "id": 604,
+      "enum_names": [
+        "MISSION_109010"
+      ],
+      "title": "Exercice de chasse : Gore Magala alpha",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 9,
+      "target_em_ids": [
+        10
+      ]
+    },
+    {
+      "id": 605,
+      "enum_names": [
+        "MISSION_109011"
+      ],
+      "title": "Exercice de chasse : Arkveld alpha",
+      "mission_type": 2,
+      "stage": 4,
+      "level": 9,
+      "target_em_ids": [
+        27
+      ]
+    },
+    {
+      "id": 606,
+      "enum_names": [
+        "MISSION_109012"
+      ],
+      "title": "Exercice de chasse : Seregios alpha",
+      "mission_type": 2,
+      "stage": 0,
+      "level": 9,
+      "target_em_ids": [
+        11
+      ]
+    },
+    {
+      "id": 607,
+      "enum_names": [
+        "MISSION_109013"
+      ],
+      "title": "Exercice de chasse : Lagiacrus alpha",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 9,
+      "target_em_ids": [
+        8
+      ]
+    },
+    {
+      "id": 608,
+      "enum_names": [
+        "MISSION_109014"
+      ],
+      "title": "Exercice de chasse : Mizutsune alpha",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 9,
+      "target_em_ids": [
+        13
+      ]
+    },
+    {
+      "id": 609,
+      "enum_names": [
+        "MISSION_650002"
+      ],
+      "title": "楼蘭の睥睨者",
+      "mission_type": 6,
+      "stage": 0,
+      "level": 10,
+      "target_em_ids": [
+        23
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 610,
+      "enum_names": [
+        "MISSION_650003"
+      ],
+      "title": "トゥオネラの番人より告ぐ",
+      "mission_type": 6,
+      "stage": 1,
+      "level": 10,
+      "target_em_ids": [
+        24
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 611,
+      "enum_names": [
+        "MISSION_650004"
+      ],
+      "title": "黒き揺り篭の吾子",
+      "mission_type": 6,
+      "stage": 2,
+      "level": 10,
+      "target_em_ids": [
+        25
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 612,
+      "enum_names": [
+        "MISSION_650005"
+      ],
+      "title": "東方の鐘冴ゆ道は凍えけり",
+      "mission_type": 6,
+      "stage": 10,
+      "level": 10,
+      "target_em_ids": [
+        30
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 613,
+      "enum_names": [
+        "MISSION_650006"
+      ],
+      "title": "天人達のエルピス",
+      "mission_type": 6,
+      "stage": 11,
+      "level": 10,
+      "target_em_ids": [
+        32
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 614,
+      "enum_names": [
+        "MISSION_199019"
+      ],
+      "title": "Furie obscure",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 8,
+      "target_em_ids": [
+        4,
+        4,
+        7,
+        9,
+        9
+      ]
+    },
+    {
+      "id": 615,
+      "enum_names": [
+        "MISSION_199020"
+      ],
+      "title": "Le paroxysme de la corruption",
+      "mission_type": 2,
+      "stage": 3,
+      "level": 9,
+      "target_em_ids": [
+        10
+      ]
+    },
+    {
+      "id": 616,
+      "enum_names": [
+        "MISSION_199021"
+      ],
+      "title": "<REF Mission515000_000>",
+      "mission_type": 2,
+      "stage": 1,
+      "level": 4
+    },
+    {
+      "id": 618,
+      "enum_names": [
+        "MISSION_650008"
+      ],
+      "title": "閃電猛りて、その粋やよし！",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 8,
+      "target_em_ids": [
+        8,
+        23
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 619,
+      "enum_names": [
+        "MISSION_650009"
+      ],
+      "title": "ハンター達の永い夢",
+      "mission_type": 6,
+      "stage": 9,
+      "level": 8,
+      "target_em_ids": [
+        13,
+        20,
+        20,
+        20,
+        20
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 620,
+      "enum_names": [
+        "MISSION_641004"
+      ],
+      "title": "イベント：凍てつく威信",
+      "mission_type": 7,
+      "stage": 10,
+      "level": 6,
+      "target_em_ids": [
+        30
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 621,
+      "enum_names": [
+        "MISSION_109015"
+      ],
+      "title": "Exercice de chasse : Rathalos alpha",
+      "mission_type": 2,
+      "stage": 2,
+      "level": 9,
+      "target_em_ids": [
+        1
+      ]
+    },
+    {
+      "id": 622,
+      "enum_names": [
+        "MISSION_661001"
+      ],
+      "title": "イベント：その鳥達が見る夢は",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 9,
+      "target_em_ids": [
+        31,
+        8,
+        25
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 623,
+      "enum_names": [
+        "MISSION_661002"
+      ],
+      "title": "イベント：解鎖のアルシュベルド",
+      "mission_type": 7,
+      "stage": 9,
+      "level": 10,
+      "target_em_ids": [
+        27
+      ],
+      "stream_enabled": true
+    },
+    {
+      "id": 686,
+      "enum_names": [
+        "MISSION_740025"
+      ],
+      "title": "Pas d'avenir pour les fantômes",
+      "mission_type": 0,
+      "stage": 13,
+      "level": 9,
+      "target_em_ids": [
+        12
+      ]
+    }
+  ]
+}

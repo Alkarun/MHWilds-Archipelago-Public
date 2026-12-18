@@ -1,0 +1,107 @@
+name: Test APWorld contracts
+
+on:
+  push:
+    branches: [main, step16/gameplay-progression-polish, release/rc1-client-0.0.106]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: apworld-contracts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  progression-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate all PowerShell scripts parse
+        shell: pwsh
+        run: |
+          $hadErrors = $false
+          foreach ($script in (Get-ChildItem "scripts" -Filter "*.ps1")) {
+            $tokens = $null
+            $parseErrors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              $script.FullName, [ref]$tokens, [ref]$parseErrors
+            )
+            if ($parseErrors.Count -gt 0) {
+              $hadErrors = $true
+              foreach ($problem in $parseErrors) {
+                Write-Host ("{0}:{1}:{2}: {3} :: {4}" -f $script.Name,
+                  $problem.Extent.StartLineNumber, $problem.Extent.StartColumnNumber,
+                  $problem.Message, $problem.Extent.Text)
+              }
+            }
+          }
+          if ($hadErrors) { exit 1 }
+      - run: python -m pip install --upgrade pytest
+      - run: python -m compileall -q ap_world scripts
+      - name: Parse production Lua and packed diagnostics with Lua 5.4
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.4
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          manifest = json.loads(Path("release_manifest.json").read_text(encoding="utf-8"))
+          paths = [entry["source"] for entry in manifest["runtime_files"]]
+          paths += [
+              "debug_tools/step16_multiplayer_quest_scout.lua",
+              "debug_tools/step16_bazaar_scout.lua",
+              "debug_tools/step16_equipment_ui_refresh_scout.lua",
+              "debug_tools/step16_mantle_scout.lua",
+              "debug_tools/step16_deathlink_scout.lua",
+              "debug_tools/step16_transition_scout.lua",
+              "debug_tools/step16_transition_lab.lua",
+              "debug_tools/step16_transition_inspector.lua",
+              "debug_tools/step16_story_rail_lab.lua",
+          ]
+          for path in paths:
+              subprocess.run(["luac5.4", "-p", path], check=True)
+          print(f"Lua syntax PASS: {len(paths)} production/scout files")
+          PY
+      - name: Active regressions, deterministic release and checksums
+        run: python scripts/release_preflight.py
+      - name: Upload RC1 clean production artifacts (client, APWorld, optional Bazaar, SHA-256)
+        uses: actions/upload-artifact@v6
+        with:
+          name: MHWildsAP-RC1-production-0.0.106-APWorld-0.0.24
+          path: |
+            dist/release/MHWilds-Archipelago-client-0.0.106.zip
+            dist/release/mhwilds-0.0.24.apworld
+            dist/release/MHWilds-Archipelago-bazaar-*.zip
+            dist/release/SHA256-0.0.106-0.0.24.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload matching APWorld
+        uses: actions/upload-artifact@v6
+        with:
+          name: MHWildsAP-apworld-0.0.24
+          path: dist/mhwilds.apworld
+          if-no-files-found: error
+          retention-days: 14
+      - name: Build multiplayer randomizer test pack
+        run: python scripts/build_multiplayer_test_pack.py --bazaar-mode on
+      - name: Upload multiplayer randomizer test pack
+        uses: actions/upload-artifact@v6
+        with:
+          name: MHWildsAP-multiplayer-randomizer-test
+          path: dist/MHWildsAP-MultiplayerRandomizer-Test-v*.zip
+          if-no-files-found: error
+          retention-days: 14
+      - name: Build Step 16 full smoke pack
+        run: python scripts/build_step16_full_smoke_pack.py
+      - name: Upload Step 16 full smoke pack
+        uses: actions/upload-artifact@v6
+        with:
+          name: MHWildsAP-step16-full-smoke
+          path: |
+            dist/MHWildsAP-Step16-FullSmoke-v*.zip
+            dist/MHWildsAP-Step16-FullSmoke-v*.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

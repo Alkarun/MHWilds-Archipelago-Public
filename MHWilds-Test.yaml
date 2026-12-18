@@ -1,0 +1,18 @@
+name: WildsTest
+game: Monster Hunter Wilds
+description: Monster Hunter Wilds Archipelago - Step 16 final regression
+
+Monster Hunter Wilds:
+  progression_balancing: 50
+  accessibility: items
+  goal: high_rank
+  free_quest_checks: true
+  event_quest_checks: true
+  arena_quest_checks: true
+  quest_randomizer: true
+  death_link: false
+  mantle_items: true
+  bazaar_items: on
+  zenny_only_crafting: true
+  streamlined_transitions: false
+  quest_unlock_items: off

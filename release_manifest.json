@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "client_entry": "client/MHWildsAP.lua",
+  "runtime_files": [
+    {
+      "source": "client/MHWildsAP.lua",
+      "target": "reframework/autorun/MHWildsAP.lua"
+    },
+    {
+      "source": "client/AP_REF/core.lua",
+      "target": "reframework/autorun/AP_REF/core.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/Items.lua",
+      "target": "reframework/autorun/AP_CLIENT/Items.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/RewardsNative.lua",
+      "target": "reframework/autorun/AP_CLIENT/RewardsNative.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/Quests.lua",
+      "target": "reframework/autorun/AP_CLIENT/Quests.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/DeathLink.lua",
+      "target": "reframework/autorun/AP_CLIENT/DeathLink.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/Notifications.lua",
+      "target": "reframework/autorun/AP_CLIENT/Notifications.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/NetworkFeed.lua",
+      "target": "reframework/autorun/AP_CLIENT/NetworkFeed.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/Tracker.lua",
+      "target": "reframework/autorun/AP_CLIENT/Tracker.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/EquipmentNative.lua",
+      "target": "reframework/autorun/AP_CLIENT/EquipmentNative.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/WeaponEquipGuard.lua",
+      "target": "reframework/autorun/AP_CLIENT/WeaponEquipGuard.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/ArmorEquipGuardNative.lua",
+      "target": "reframework/autorun/AP_CLIENT/ArmorEquipGuardNative.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/EquipmentSetGuard.lua",
+      "target": "reframework/autorun/AP_CLIENT/EquipmentSetGuard.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/ForgeGuard.lua",
+      "target": "reframework/autorun/AP_CLIENT/ForgeGuard.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/MantleGuard.lua",
+      "target": "reframework/autorun/AP_CLIENT/MantleGuard.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/Bazaar.lua",
+      "target": "reframework/autorun/AP_CLIENT/Bazaar.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/ZennyCrafting.lua",
+      "target": "reframework/autorun/AP_CLIENT/ZennyCrafting.lua"
+    },
+    {
+      "source": "client/AP_CLIENT/StreamlinedTransitions.lua",
+      "target": "reframework/autorun/AP_CLIENT/StreamlinedTransitions.lua"
+    }
+  ],
+  "legacy_runtime_files": [
+    "client/AP_CLIENT/Equipment.lua",
+    "client/AP_CLIENT/EquipmentCommitGuard.lua",
+    "client/AP_CLIENT/EquipmentSelectionGuard.lua",
+    "client/AP_CLIENT/ArmorEquipGuard.lua",
+    "client/AP_CLIENT/Lookups.lua",
+    "client/AP_CLIENT/Monsters.lua",
+    "client/AP_CLIENT/Session.lua"
+  ],
+  "never_package_prefixes": [
+    "debug_tools/",
+    "research/",
+    "tests/"
+  ],
+  "never_package_files": [
+    "MHWilds-Test.yaml"
+  ],
+  "external_dependencies": [
+    "REFramework for Monster Hunter Wilds",
+    "lua-apclientpp.dll compatible with the bundled Lua client"
+  ]
+}

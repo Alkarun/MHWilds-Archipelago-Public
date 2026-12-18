@@ -1,0 +1,438 @@
+name: Build REFramework-compatible lua-apclientpp
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - release/rc1-client-0.0.106
+    paths:
+      - '.github/workflows/build-lua-apclientpp-reframework.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v5
+
+      - name: Enable MSVC x64 environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Fetch lua-apclientpp v0.6.5 and pinned REFramework
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force native-src | Out-Null
+
+          git clone --branch v0.6.5 --depth 1 --recurse-submodules `
+            https://github.com/black-sliver/lua-apclientpp.git `
+            native-src/lua-apclientpp
+
+          $APRevision = (git -C native-src/lua-apclientpp rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $APRevision -ne "a54a435fbd11f179682170e7fa41f8e4d773b1f3") {
+              throw "Unexpected lua-apclientpp v0.6.5 source revision."
+          }
+
+          git clone --filter=blob:none --no-checkout `
+            https://github.com/praydog/REFramework.git `
+            native-src/REFramework
+
+          git -C native-src/REFramework fetch --depth 1 origin `
+            b6baf6b406efc65e077b99cb4d9ad25b0a0a9095
+
+          git -C native-src/REFramework checkout --detach FETCH_HEAD
+
+      - name: Verify REFramework Lua version
+        shell: pwsh
+        run: |
+          $LuaH = Get-Content native-src/REFramework/dependencies/lua/src/lua.h -Raw
+          if ($LuaH -notmatch '#define LUA_VERSION_RELEASE\s+"3"') {
+              throw "Pinned REFramework source is no longer Lua 5.4.3 as expected."
+          }
+          Write-Host "Pinned REFramework Lua: 5.4.3"
+
+      - name: Build exact REFramework Lua 5.4.3 static library with MSVC /MT
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $LuaSrc = Resolve-Path native-src/REFramework/dependencies/lua/src
+          $Build = Join-Path $PWD "native-src/lua-build"
+          $Dest  = Join-Path $PWD "native-src/lua-apclientpp/dep/lua54"
+
+          New-Item -ItemType Directory -Force $Build | Out-Null
+          New-Item -ItemType Directory -Force "$Dest/include" | Out-Null
+          New-Item -ItemType Directory -Force "$Dest/lib" | Out-Null
+
+          Copy-Item "$LuaSrc/*.h" "$Dest/include/" -Force
+
+          $Sources = @(
+            "lapi.c",
+            "lauxlib.c",
+            "lbaselib.c",
+            "lcode.c",
+            "lcorolib.c",
+            "lctype.c",
+            "ldblib.c",
+            "ldebug.c",
+            "ldo.c",
+            "ldump.c",
+            "lfunc.c",
+            "lgc.c",
+            "linit.c",
+            "liolib.c",
+            "llex.c",
+            "lmathlib.c",
+            "lmem.c",
+            "loadlib.c",
+            "lobject.c",
+            "lopcodes.c",
+            "loslib.c",
+            "lparser.c",
+            "lstate.c",
+            "lstring.c",
+            "lstrlib.c",
+            "ltable.c",
+            "ltablib.c",
+            "ltm.c",
+            "lundump.c",
+            "lutf8lib.c",
+            "lvm.c",
+            "lzio.c"
+          ) | ForEach-Object { Join-Path $LuaSrc $_ }
+
+          Push-Location $Build
+          try {
+              $Args = @(
+                "/nologo",
+                "/c",
+                "/O2",
+                "/MT",
+                "/DNDEBUG",
+                "/D_CRT_SECURE_NO_WARNINGS",
+                "/I$LuaSrc"
+              ) + $Sources
+
+              & cl.exe @Args
+              if ($LASTEXITCODE -ne 0) {
+                  throw "Lua compilation failed: $LASTEXITCODE"
+              }
+
+              & lib.exe /nologo /OUT:lua54.lib *.obj
+              if ($LASTEXITCODE -ne 0) {
+                  throw "Lua static library creation failed: $LASTEXITCODE"
+              }
+
+              Copy-Item lua54.lib "$Dest/lib/lua54.lib" -Force
+          }
+          finally {
+              Pop-Location
+          }
+
+      - name: Install static x64 OpenSSL and zlib
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $Vcpkg = Join-Path $env:VCPKG_INSTALLATION_ROOT "vcpkg.exe"
+          & $Vcpkg install openssl:x64-windows-static zlib:x64-windows-static
+          if ($LASTEXITCODE -ne 0) {
+              throw "vcpkg failed: $LASTEXITCODE"
+          }
+
+          $Installed = Join-Path $env:VCPKG_INSTALLATION_ROOT "installed/x64-windows-static"
+          $AP = Resolve-Path native-src/lua-apclientpp
+
+          New-Item -ItemType Directory -Force "$AP/dep/openssl/include" | Out-Null
+          New-Item -ItemType Directory -Force "$AP/dep/openssl/x64" | Out-Null
+          New-Item -ItemType Directory -Force "$AP/dep/zlib/x64" | Out-Null
+
+          Copy-Item "$Installed/include/*" "$AP/dep/openssl/include/" -Recurse -Force
+          Copy-Item "$Installed/include/zlib.h" "$AP/dep/zlib/zlib.h" -Force
+          Copy-Item "$Installed/include/zconf.h" "$AP/dep/zlib/zconf.h" -Force
+
+          Copy-Item "$Installed/lib/libssl.lib" "$AP/dep/openssl/x64/libssl.lib" -Force
+          Copy-Item "$Installed/lib/libcrypto.lib" "$AP/dep/openssl/x64/libcrypto.lib" -Force
+
+          # zlib 1.4 on the current Windows runner installs libzs.lib.
+          # Accept the previous vcpkg naming and known static-library names.
+          # The directory is explicitly the x64-windows-static triplet.
+          $ZlibCandidates = @(
+            (Join-Path $Installed "lib/libzs.lib"),
+            (Join-Path $Installed "lib/zs.lib"),
+            (Join-Path $Installed "lib/zlibstatic.lib"),
+            (Join-Path $Installed "lib/zlib.lib")
+          )
+
+          $ZlibLib = $ZlibCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $ZlibLib) {
+              Write-Host "Available libraries in $Installed/lib:"
+              Get-ChildItem (Join-Path $Installed "lib") -Filter "*.lib" | ForEach-Object { Write-Host "  $($_.Name)" }
+              throw "Static zlib library not found."
+          }
+
+          Write-Host "Using zlib library: $ZlibLib"
+          Copy-Item $ZlibLib "$AP/dep/zlib/x64/zlib.lib" -Force
+
+      - name: Force lua-apclientpp x64 Release to use static MSVC runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $Project = Resolve-Path native-src/lua-apclientpp/vs2022/lua-apclientpp-54-static.vcxproj
+          [xml]$Xml = Get-Content $Project
+
+          $Ns = New-Object System.Xml.XmlNamespaceManager($Xml.NameTable)
+          $Ns.AddNamespace("m", "http://schemas.microsoft.com/developer/msbuild/2003")
+
+          $Node = $Xml.SelectSingleNode(
+              "//m:ItemDefinitionGroup[contains(@Condition,'Release|x64')]/m:ClCompile",
+              $Ns
+          )
+
+          if ($null -eq $Node) {
+              throw "Release|x64 ClCompile node not found."
+          }
+
+          $Existing = $Node.SelectSingleNode("m:RuntimeLibrary", $Ns)
+          if ($null -eq $Existing) {
+              $Runtime = $Xml.CreateElement(
+                  "RuntimeLibrary",
+                  "http://schemas.microsoft.com/developer/msbuild/2003"
+              )
+              $Runtime.InnerText = "MultiThreaded"
+              [void]$Node.PrependChild($Runtime)
+          } else {
+              $Existing.InnerText = "MultiThreaded"
+          }
+
+          $Xml.Save($Project)
+          Write-Host "lua-apclientpp Release|x64 runtime forced to /MT"
+
+      - name: Build lua-apclientpp v0.6.5 x64 / Lua 5.4.3 / MSVC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $Solution = Resolve-Path native-src/lua-apclientpp/vs2022/lua-apclientpp-54-static.sln
+
+          & msbuild.exe $Solution `
+            /m `
+            /p:Configuration=Release `
+            /p:Platform=x64 `
+            /v:minimal
+
+          if ($LASTEXITCODE -ne 0) {
+              throw "MSBuild failed: $LASTEXITCODE"
+          }
+
+      - name: Collect and validate DLL
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $Candidates = Get-ChildItem native-src/lua-apclientpp/vs2022 -Recurse `
+              -Filter "lua-apclientpp-54-static.dll"
+
+          $Dll = $Candidates |
+              Sort-Object LastWriteTime -Descending |
+              Select-Object -First 1
+
+          if ($null -eq $Dll) {
+              throw "Built lua-apclientpp DLL not found."
+          }
+
+          New-Item -ItemType Directory -Force artifact | Out-Null
+          Copy-Item $Dll.FullName artifact/lua-apclientpp.dll -Force
+          Copy-Item native-src/lua-apclientpp/LICENSE artifact/lua-apclientpp-license.txt -Force
+
+          $Hash = (Get-FileHash artifact/lua-apclientpp.dll -Algorithm SHA256).Hash.ToLowerInvariant()
+          $Size = (Get-Item artifact/lua-apclientpp.dll).Length
+
+          $Header = (& dumpbin.exe /headers artifact/lua-apclientpp.dll | Out-String)
+          if ($Header -notmatch "8664 machine \(x64\)") {
+              throw "Built DLL is not x64."
+          }
+
+          $Dependents = (& dumpbin.exe /dependents artifact/lua-apclientpp.dll | Out-String)
+
+          @"
+          MHWildsAP native compatibility build
+
+          lua-apclientpp: v0.6.5
+          architecture: x64
+          compiler: MSVC v143 / Visual Studio 2022
+          Lua: exact REFramework Lua 5.4.3 source
+          CRT: /MT
+          REFramework source pin:
+            b6baf6b406efc65e077b99cb4d9ad25b0a0a9095
+
+          DLL size: $Size
+          SHA256: $Hash
+
+          dumpbin /dependents:
+          $Dependents
+          "@ | Set-Content artifact/BUILD_INFO.txt
+
+          Write-Host "DLL size: $Size"
+          Write-Host "SHA256: $Hash"
+          Write-Host $Dependents
+
+      - name: Collect dependency licenses and build provenance
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $AP = Resolve-Path native-src/lua-apclientpp
+          $RF = Resolve-Path native-src/REFramework
+          $VcpkgRoot = $env:VCPKG_INSTALLATION_ROOT
+          $Installed = Join-Path $VcpkgRoot "installed/x64-windows-static"
+          $Licenses = Join-Path $PWD "artifact/licenses"
+          New-Item -ItemType Directory -Force $Licenses | Out-Null
+
+          $Required = @(
+              "LICENSE",
+              "subprojects/apclientpp/LICENSE",
+              "subprojects/luaglue/LICENSE",
+              "subprojects/wswrap/LICENSE",
+              "subprojects/wswrap/subprojects/wsjs/LICENSE",
+              "subprojects/asio/LICENSE_1_0.txt",
+              "subprojects/json/LICENSE.MIT",
+              "subprojects/valijson/LICENSE"
+          )
+          foreach ($Relative in $Required) {
+              if (-not (Test-Path (Join-Path $AP $Relative) -PathType Leaf)) {
+                  throw "Missing upstream license: $Relative"
+              }
+          }
+          Get-ChildItem $AP -File -Recurse -Force |
+              Where-Object { $_.Name -match '^(LICENSE|LICENCE|COPYRIGHT|NOTICE)([._-].*)?$' -and $_.FullName -notmatch '[\\/]\.git[\\/]' } |
+              ForEach-Object {
+                  $Relative = [IO.Path]::GetRelativePath($AP.Path, $_.FullName)
+                  $Target = Join-Path $Licenses (Join-Path "lua-apclientpp" $Relative)
+                  New-Item -ItemType Directory -Force (Split-Path $Target -Parent) | Out-Null
+                  Copy-Item $_.FullName $Target -Force
+              }
+
+          # This exact pinned Lua header contains the original Lua copyright
+          # and complete permission notice. Preserve it verbatim.
+          $LuaHeader = Join-Path $RF "dependencies/lua/src/lua.h"
+          if ((Get-Content $LuaHeader -Raw) -notmatch 'Permission is hereby granted') {
+              throw "Lua license notice missing."
+          }
+          Copy-Item $LuaHeader (Join-Path $Licenses "Lua-5.4.3-lua.h.txt")
+
+          foreach ($Port in @("openssl", "zlib")) {
+              $Share = Join-Path $Installed "share/$Port"
+              if (-not (Test-Path (Join-Path $Share "copyright") -PathType Leaf)) {
+                  throw "Missing vcpkg copyright for $Port"
+              }
+              $Target = Join-Path $Licenses $Port
+              New-Item -ItemType Directory -Force $Target | Out-Null
+              Get-ChildItem $Share -File -Recurse |
+                  Where-Object { $_.Name -match '^(LICENSE|LICENCE|COPYRIGHT|NOTICE)([._-].*)?$' } |
+                  ForEach-Object {
+                      $Dest = Join-Path $Target ([IO.Path]::GetRelativePath($Share, $_.FullName))
+                      New-Item -ItemType Directory -Force (Split-Path $Dest -Parent) | Out-Null
+                      Copy-Item $_.FullName $Dest -Force
+                  }
+          }
+          foreach ($Relative in $Required) {
+              if (-not (Test-Path (Join-Path $Licenses (Join-Path "lua-apclientpp" $Relative)) -PathType Leaf)) {
+                  throw "License missing from output: $Relative"
+              }
+          }
+
+          $APRevision = (git -C $AP rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Cannot identify AP source." }
+          $Submodules = (git -C $AP submodule status --recursive | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Cannot identify native submodules." }
+          $RFRevision = (git -C $RF rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Cannot identify Lua source." }
+          $VcpkgRevision = (git -C $VcpkgRoot rev-parse HEAD | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Cannot identify vcpkg source." }
+          $Packages = (& (Join-Path $VcpkgRoot "vcpkg.exe") list | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Cannot inventory vcpkg packages." }
+          $Compiler = (Get-Item (Get-Command cl.exe).Source).VersionInfo.FileVersion
+
+          @"
+          Source and build provenance
+
+          Project build recipe commit: $env:GITHUB_SHA
+          lua-apclientpp: https://github.com/black-sliver/lua-apclientpp/tree/$APRevision
+          REFramework Lua source: https://github.com/praydog/REFramework/tree/$RFRevision/dependencies/lua
+          vcpkg: https://github.com/microsoft/vcpkg/tree/$VcpkgRevision
+          OpenSSL upstream: https://github.com/openssl/openssl
+          zlib upstream: https://github.com/madler/zlib
+          MSVC compiler: $Compiler
+
+          Submodule revisions:
+          $Submodules
+
+          Installed vcpkg package versions (includes runner packages not linked into this DLL):
+          $Packages
+
+          The binary uses static Lua 5.4.3, OpenSSL and zlib and the MSVC static
+          runtime. The build modifies the upstream MSBuild project to use /MT.
+          The accompanying patch records that local source modification.
+          Original upstream license notices are preserved under licenses/.
+          The project MIT license does not replace these dependency licenses.
+          This is a new candidate build, not a byte-identical reconstruction
+          of the September 2026 tested binary; in-game validation is required.
+          "@ | Set-Content artifact/SOURCE_PROVENANCE.txt -Encoding utf8
+          git -C $AP diff -- vs2022/lua-apclientpp-54-static.vcxproj |
+              Set-Content artifact/msvc-static-runtime.patch -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw "Cannot record native build patch." }
+
+          $Hash = (Get-FileHash artifact/lua-apclientpp.dll -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$Hash  lua-apclientpp.dll" | Set-Content artifact/SHA256.txt -Encoding ascii
+
+      - name: Windows loader smoke test
+        shell: pwsh
+        run: |
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class NativeProbe {
+              [DllImport("kernel32.dll", SetLastError=true, CharSet=CharSet.Unicode)]
+              public static extern IntPtr LoadLibraryW(string path);
+
+              [DllImport("kernel32.dll", SetLastError=true, CharSet=CharSet.Ansi)]
+              public static extern IntPtr GetProcAddress(IntPtr module, string name);
+
+              [DllImport("kernel32.dll")]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              public static extern bool FreeLibrary(IntPtr module);
+          }
+          "@
+
+          $Dll = (Resolve-Path artifact/lua-apclientpp.dll).Path
+          $H = [NativeProbe]::LoadLibraryW($Dll)
+
+          if ($H -eq [IntPtr]::Zero) {
+              $Code = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+              throw "LoadLibraryW failed with Win32 error $Code"
+          }
+
+          try {
+              $P = [NativeProbe]::GetProcAddress($H, "luaopen_apclientpp")
+              if ($P -eq [IntPtr]::Zero) {
+                  throw "luaopen_apclientpp export missing."
+              }
+          }
+          finally {
+              [void][NativeProbe]::FreeLibrary($H)
+          }
+
+          Write-Host "Loader smoke test: PASS"
+
+      - name: Upload compatible native DLL
+        uses: actions/upload-artifact@v6
+        with:
+          name: MHWildsAP-lua-apclientpp-v0.6.5-ref-lua543-msvc-x64
+          path: artifact/*
+          if-no-files-found: error
