@@ -19,7 +19,9 @@ def test_manifest_and_client_world_versions_match():
     version = re.search(r'CLIENT_VERSION\s*=\s*"([^"]+)"', client)
     assert version is not None, "Runtime client must declare its version"
     assert re.fullmatch(r"\d+\.\d+\.\d+", version.group(1))
-    assert f"- REFramework client: `{version.group(1)}`" in read("README.md")
+    readme = read("README.md")
+    assert f"Client `{version.group(1)}`" in readme
+    assert f"APWorld `{manifest['world_version']}`" in readme
 
 
 def test_active_runtime_files_exist():
